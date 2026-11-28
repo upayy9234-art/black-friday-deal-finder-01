@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DealVerdict — Black Friday Deal Finder</title>
+  <meta name="description" content="38 real Black Friday and Cyber Monday deals, each checked against a store page or live roundup, with an honest verdict on whether the discount is real.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#deals">Skip to deals</a>
+
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="DealVerdict home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7"></rect><path d="M10 22V10h5.2a5.6 5.6 0 0 1 0 12H10zm3.4-3h1.7a2.7 2.7 0 0 0 0-6h-1.7v6z"></path></svg>
+      <span>Deal<strong>Verdict</strong></span>
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#deals">Deals</a>
+      <a href="#verdicts">Verdicts</a>
+      <a href="#method">Method</a>
+    </nav>
+    <p class="checked-badge">Prices checked <span id="checked-at">28 Nov 2026</span></p>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Black Friday &middot; Cyber Monday 2026</p>
+      <h1>Real deals.<br>Honest verdicts.</h1>
+      <p class="lede">Every price here was read on a store page or in a live deals roundup on
+        28 November 2026. Each deal carries a verdict that says whether the discount is
+        genuinely strong, fair, or small &mdash; and the evidence behind it.</p>
+      <dl class="stats">
+        <div><dt>Deals checked</dt><dd id="stat-count">&ndash;</dd></div>
+        <div><dt>Stores</dt><dd id="stat-stores">&ndash;</dd></div>
+        <div><dt>Average discount</dt><dd id="stat-avg">&ndash;</dd></div>
+        <div><dt>Strong verdicts</dt><dd id="stat-strong">&ndash;</dd></div>
+      </dl>
+    </section>
+
+    <section class="controls" aria-label="Search and filters">
+      <div class="search-row">
+        <label class="search-box">
+          <span class="visually-hidden">Search deals</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg>
+          <input id="search" type="search" placeholder="Search products, stores, categories&hellip;" autocomplete="off">
+        </label>
+        <label class="select-box">
+          <span>Store</span>
+          <select id="store-filter"></select>
+        </label>
+        <label class="select-box">
+          <span>Min. discount</span>
+          <select id="min-filter">
+            <option value="0">Any</option>
+            <option value="20">20%+</option>
+            <option value="30">30%+</option>
+            <option value="40">40%+</option>
+            <option value="50">50%+</option>
+          </select>
+        </label>
+        <label class="select-box">
+          <span>Sort</span>
+          <select id="sort">
+            <option value="discount">Biggest discount</option>
+            <option value="savings">Biggest saving $</option>
+            <option value="price-low">Price: low to high</option>
+            <option value="price-high">Price: high to low</option>
+          </select>
+        </label>
+      </div>
+      <div class="chip-row" id="category-chips" role="group" aria-label="Filter by category"></div>
+      <p class="result-count" id="result-count" role="status"></p>
+    </section>
+
+    <section id="deals" class="deals" aria-label="Deals">
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>No deals match those filters. Try clearing the search or lowering the minimum discount.</p>
+    </section>
+
+    <section id="verdicts" class="verdicts" aria-label="How verdicts work">
+      <h2>How to read a verdict</h2>
+      <div class="verdict-cards">
+        <article class="verdict-card strong"><h3>Strong deal</h3><p>45% or more below the usual price the source showed, or a price a source tracked as a record low.</p></article>
+        <article class="verdict-card good"><h3>Good deal</h3><p>30&ndash;44% below the usual price. A real saving worth acting on if you wanted the product anyway.</p></article>
+        <article class="verdict-card fair"><h3>Fair cut</h3><p>18&ndash;29% below the usual price. Genuine, but the kind of cut that often returns outside Black Friday.</p></article>
+        <article class="verdict-card small"><h3>Small cut</h3><p>Under 18%. Included only when something else adds value, such as bundle extras &mdash; and the card says so.</p></article>
+      </div>
+      <p class="verdict-note">Verdicts are computed from the sale price and the usual price shown by the source at check time.
+        No price history is claimed unless a source stated it; the evidence line on each card names the basis.</p>
+    </section>
+
+    <section id="method" class="method" aria-label="Method">
+      <h2>Method</h2>
+      <ol>
+        <li>Read live Black Friday roundups from TechSpot, Popular Science and MacRumors on 28 Nov 2026.</li>
+        <li>Opened the store product pages behind the strongest listings (Best Buy, Dell, The Home Depot) and confirmed price and usual price there.</li>
+        <li>Kept only deals with a product, store, store link, sale price and usual price all visible at check time.</li>
+        <li>Computed each verdict from those two prices, quoting a source only where it tracked a record low or bundle value.</li>
+      </ol>
+      <p>Prices and stock change through Cyber Monday (30 Nov 2026). Always confirm the price at the store before buying.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>DealVerdict &mdash; an independent Black Friday deal finder. Prices checked <span id="checked-at-footer">28 Nov 2026</span>; links open the product at its store.</p>
+  </footer>
+
+  <dialog id="deal-dialog" aria-labelledby="dialog-title">
+    <div id="dialog-body"></div>
+    <form method="dialog"><button class="dialog-close" aria-label="Close deal details">Close</button></form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
